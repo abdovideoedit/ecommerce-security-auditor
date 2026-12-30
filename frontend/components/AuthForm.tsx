@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function AuthForm({ t }: { t: (key: string) => string }) {
+export function AuthForm({ messages }: { messages: Record<string, string> }) {
+  const t = (key: string) => messages[key] ?? key;
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [error, setError] = useState<string | null>(null);

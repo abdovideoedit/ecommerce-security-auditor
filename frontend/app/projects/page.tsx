@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, type Page, type Project } from "@/lib/api";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, getMessages, isLocale } from "@/lib/i18n";
 import { NewProjectForm } from "@/components/NewProjectForm";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +11,7 @@ export default async function ProjectsPage() {
   if (!cookies().get("esa_token")?.value) redirect("/login");
   const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
   const t = getDictionary(locale === "en" ? "en" : "ar");
+  const messages = getMessages(locale === "en" ? "en" : "ar");
   const projects = await apiFetch<Page<Project>>("/api/v1/projects?limit=100");
 
   return (
@@ -44,7 +45,7 @@ export default async function ProjectsPage() {
           </table>
         )}
       </section>
-      <NewProjectForm t={t} />
+      <NewProjectForm messages={messages} />
     </div>
   );
 }

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function AuthorizationForm({ projectId, t }: { projectId: string; t: (key: string) => string }) {
+export function AuthorizationForm({ projectId, messages }: { projectId: string; messages: Record<string, string> }) {
+  const t = (key: string) => messages[key] ?? key;
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

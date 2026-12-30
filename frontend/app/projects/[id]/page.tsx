@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { apiFetch, type Project } from "@/lib/api";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, getMessages, isLocale } from "@/lib/i18n";
 import { Badge } from "@/components/Badge";
 import { AuthorizationForm } from "@/components/AuthorizationForm";
 import { ScopeCheck } from "@/components/ScopeCheck";
@@ -13,6 +13,7 @@ export default async function ProjectDetail({ params }: { params: { id: string }
   if (!cookies().get("esa_token")?.value) redirect("/login");
   const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
   const t = getDictionary(locale === "en" ? "en" : "ar");
+  const messages = getMessages(locale === "en" ? "en" : "ar");
   const project = await apiFetch<Project>(`/api/v1/projects/${params.id}`);
 
   return (
@@ -61,12 +62,12 @@ export default async function ProjectDetail({ params }: { params: { id: string }
           </section>
 
           <section className="card">
-            <ScopeCheck projectId={project.id} t={t} />
+            <ScopeCheck projectId={project.id} messages={messages} />
           </section>
         </div>
 
         <section className="card">
-          <AuthorizationForm projectId={project.id} t={t} />
+          <AuthorizationForm projectId={project.id} messages={messages} />
         </section>
       </div>
     </div>

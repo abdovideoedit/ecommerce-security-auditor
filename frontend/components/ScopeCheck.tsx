@@ -10,7 +10,8 @@ type Result = {
   resolved_ips?: string[];
 };
 
-export function ScopeCheck({ projectId, t }: { projectId: string; t: (key: string) => string }) {
+export function ScopeCheck({ projectId, messages }: { projectId: string; messages: Record<string, string> }) {
+  const t = (key: string) => messages[key] ?? key;
   const [result, setResult] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
 
