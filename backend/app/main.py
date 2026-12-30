@@ -62,6 +62,19 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.include_router(api_router)
 
+    if settings.worker_enabled:
+        from app.workers.queue import InProcessWorker
+
+        worker = InProcessWorker(poll_seconds=settings.worker_poll_seconds)
+
+        @app.on_event("startup")
+        def _start_worker() -> None:
+            worker.start()
+
+        @app.on_event("shutdown")
+        def _stop_worker() -> None:
+            worker.stop()
+
     @app.get("/", include_in_schema=False)
     def root():
         return JSONResponse(

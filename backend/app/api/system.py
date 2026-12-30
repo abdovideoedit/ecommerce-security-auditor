@@ -34,20 +34,13 @@ def health(db: Session = Depends(get_db)):
 @router.get("/capabilities")
 def capabilities():
     settings = get_settings()
-    zap_configured = bool(settings.zap_api_url)
+    from app.scanners.registry import scanner_capability
+
     return {
         "version": __version__,
-        "scanner": {
-            "backend": "owasp-zap",
-            "configured": zap_configured,
-            "state": "available" if zap_configured else "unavailable",
-            "note": (
-                "ZAP API URL is configured"
-                if zap_configured
-                else "No ZAP API URL configured. Scans cannot run on this instance; the adapter reports this instead of scanning."
-            ),
-        },
-        "release": "0.1.0",
-        "planned": ["scanner adapter execution", "ai analysis", "e-commerce test modules", "reports"],
+        "scanner": scanner_capability(),
+        "release": "0.2.0",
+        "planned": ["ai analysis", "e-commerce test modules", "reports"],
         "allow_private_targets": settings.allow_private_targets,
+        "worker": "in-process" if settings.worker_enabled else "disabled",
     }
