@@ -53,5 +53,13 @@
   "common.cancel": "Cancel",
   "common.severity": "Severity",
   "common.none": "None",
-  "footer.release": "Release 0.2: authorization, scope control, scanner adapter. AI analysis, e-commerce test modules and reports are not built yet."
+  "footer.release": "Release 0.2: authorization, scope control, scanner adapter. AI analysis, e-commerce test modules and reports are not built yet.",
+  "analysis.title": "AI analysis",
+  "analysis.run": "Analyse findings",
+  "analysis.none": "No analysis yet. Run one to explain the findings, or wait for a scan to produce findings first.",
+  "analysis.source": "Written by",
+  "analysis.template": "deterministic template (no model configured)",
+  "analysis.findings": "findings analysed",
+  "analysis.priority": "priority",
+  "analysis.falsePositive": "false-positive likelihood"
 }
