@@ -27,7 +27,14 @@ def start_scan(
     db: Session = Depends(get_db),
 ):
     get_project(db, user.organization_id, project_id)
-    job = create_job(db, user=user, project_id=project_id, target_url=payload.target_url, profile=payload.profile)
+    job = create_job(
+        db,
+        user=user,
+        project_id=project_id,
+        target_url=payload.target_url,
+        profile=payload.profile,
+        scanner=payload.scanner,
+    )
     record_audit(
         db,
         organization_id=user.organization_id,

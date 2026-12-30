@@ -50,6 +50,9 @@ class InProcessWorker:
             if job is None:
                 return
             logger.info("claimed scan job %s", job.id)
+            if job.scanner == "http-probe":
+                run_job(db, job, None)
+                return
             try:
                 adapter = get_adapter()
             except Exception as exc:  # noqa: BLE001 - record unavailability, do not crash

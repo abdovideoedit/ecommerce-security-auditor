@@ -61,5 +61,11 @@
   "analysis.template": "قالب ثابت (لا يوجد نموذج مضبوط)",
   "analysis.findings": "نتيجة تم تحليلها",
   "analysis.priority": "الأولوية",
-  "analysis.falsePositive": "احتمال إنذار كاذب"
+  "analysis.falsePositive": "احتمال إنذار كاذب",
+  "scan.title": "فحص سلبي",
+  "scan.hint": "طلب واحد للنطاق المصرّح به: النقل، والرؤوس، والكوكيز، وCORS، وكشف المعلومات. بدون نماذج أو تسجيل دخول أو طلبات شراء.",
+  "scan.run": "تشغيل الفحص",
+  "scan.status": "الحالة",
+  "scan.needAuth": "لا يوجد تصريح ساري لهذا النطاق في هذا المشروع.",
+  "scan.failed": "تعذّر بدء الفحص."
 }

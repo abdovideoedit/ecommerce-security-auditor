@@ -3,7 +3,7 @@
 ## What runs
 
 ```bash
-cd backend && pytest -q            # 83 tests
+cd backend && pytest -q            # 96 tests
 cd backend && python3 scripts/smoke_test.py   # 7 live checks over a socket
 ```
 
@@ -24,6 +24,8 @@ no test touches the network.
 | `test_scanner_normalize.py` | severity and confidence mapping, OWASP mapping, fingerprint stability, redaction of cookies, tokens, passwords, card numbers, emails and JWTs |
 | `test_scans_api.py` | scan refused without authorization, refused for an unlisted host, active profile refused, queued scan carries its scope proof, worker fails a job honestly when no scanner exists |
 | `test_ai_guard.py` | instruction-like evidence neutralised, evidence truncated, system prompt states evidence is data, invented finding id rejected, non-JSON rejected, priority and likelihood clamped |
+| `test_http_probe.py` | each passive check against a synthetic response: clean response silent, plain HTTP, missing headers, short HSTS, cookie attributes, wildcard CORS with and without credentials, technology disclosure, stack trace |
+| `test_scans_api.py` (probe cases) | the built-in module completes a job and writes findings, and a failed fetch is recorded as a failure |
 | `test_analysis_api.py` | no findings is refused, template fallback when no model is configured, model path recorded, invented id falls back instead of being stored, capabilities report the AI state |
 
 ## Error cases from the spec, mapped

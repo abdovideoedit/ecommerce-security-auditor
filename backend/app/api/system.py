@@ -35,11 +35,13 @@ def health(db: Session = Depends(get_db)):
 def capabilities():
     settings = get_settings()
     from app.ai.provider import provider_capability
+    from app.scanners.modules import module_capability
     from app.scanners.registry import scanner_capability
 
     return {
         "version": __version__,
         "scanner": scanner_capability(),
+        "modules": module_capability(),
         "ai": provider_capability(),
         "release": "0.3.0",
         "planned": ["e-commerce test modules", "reports"],

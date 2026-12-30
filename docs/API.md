@@ -51,7 +51,7 @@ Every failure returns the same envelope:
 | GET | `/projects/{id}/analysis` | any | latest analysis run with per-finding items |
 | GET | `/projects/{id}/analysis/{run_id}` | any | one analysis run |
 | GET | `/projects/{id}/findings` | any | findings, filter by severity and confidence |
-| POST | `/projects/{id}/scans` | owner, admin, analyst | queue a passive assessment |
+| POST | `/projects/{id}/scans` | owner, admin, analyst | queue an assessment: `scanner` is `http-probe` (built in, default) or `owasp-zap` |
 | GET | `/projects/{id}/scans` | any | scan history |
 | POST | `/projects/{id}/scans/{sid}/cancel` | owner, admin, analyst | cancel a queued or running scan |
 | GET | `/audit` | any | audit trail, filterable by action |

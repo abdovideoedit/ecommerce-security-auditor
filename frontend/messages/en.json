@@ -61,5 +61,11 @@
   "analysis.template": "deterministic template (no model configured)",
   "analysis.findings": "findings analysed",
   "analysis.priority": "priority",
-  "analysis.falsePositive": "false-positive likelihood"
+  "analysis.falsePositive": "false-positive likelihood",
+  "scan.title": "Passive assessment",
+  "scan.hint": "One GET to the authorised URL: transport, headers, cookies, CORS and disclosure. No forms, no logins, no orders.",
+  "scan.run": "Run assessment",
+  "scan.status": "Status",
+  "scan.needAuth": "This project has no active authorization for that host.",
+  "scan.failed": "The assessment could not be started."
 }

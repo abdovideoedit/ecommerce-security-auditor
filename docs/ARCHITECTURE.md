@@ -41,6 +41,19 @@ The same guard is what the scanner will call before each connection, and
 `validate_redirect` re-runs the whole check for every hop, so a redirect cannot leave
 the allowlist.
 
+## Assessment modules (Release 0.4)
+
+`app/scanners/http_probe.py` is the built-in passive module: one GET to a URL that already
+passed the scope guard, redirects re-validated hop by hop, and pure check functions over
+the captured response - transport and HSTS, security headers, cookie attributes, CORS,
+technology disclosure, and stack traces in the body. It runs anywhere, including a free
+instance with no scanner service.
+
+`app/scanners/modules.py` is the honest inventory: what is implemented, and for each
+module that is not, what it would need (a synthetic-account harness, synthetic carts and
+orders, a payment sandbox). `/api/v1/capabilities` publishes that list, so a scan's
+coverage is never implied.
+
 ## Analysis (Release 0.3)
 
 `app/ai/` holds three pieces and no vendor:

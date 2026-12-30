@@ -11,6 +11,7 @@ from app.schemas.common import ORMModel
 class ScanCreate(BaseModel):
     target_url: str = Field(min_length=8, max_length=2000)
     profile: ScanProfile = ScanProfile.passive
+    scanner: str = Field(default="http-probe", pattern="^(http-probe|owasp-zap)$")
 
 
 class ScanOut(ORMModel):
