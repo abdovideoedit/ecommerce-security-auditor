@@ -44,15 +44,18 @@ def _detail(db: Session, project: Project) -> ProjectDetail:
     )
 
 
-@router.get("", response_model=Page[ProjectOut])
+@router.get("", response_model=Page[ProjectDetail])
 def index(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """The list carries the same shape as the detail, so a row can show its scope."""
     items, total = list_projects(db, user.organization_id, limit, offset)
-    return Page[ProjectOut](items=[ProjectOut.model_validate(p) for p in items], total=total, limit=limit, offset=offset)
+    return Page[ProjectDetail](
+        items=[_detail(db, project) for project in items], total=total, limit=limit, offset=offset
+    )
 
 
 @router.post("", response_model=ProjectDetail, status_code=201)

@@ -63,3 +63,23 @@ def test_viewer_role_cannot_create(client, register):
     response = _project(client, headers)
     assert response.status_code == 403
     assert response.json()["error"]["code"] == "forbidden"
+
+
+def test_project_list_carries_authorized_hostnames(client, auth_headers, public_dns):
+    from datetime import datetime, timedelta, timezone
+
+    headers = auth_headers("listhosts")
+    project = _project(client, headers).json()
+    client.post(
+        f"/api/v1/projects/{project['id']}/authorizations",
+        headers=headers,
+        json={
+            "evidence_type": "document",
+            "evidence_ref": "ref-1",
+            "granted_by": "client@example.com",
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=5)).isoformat(),
+            "domains": [{"hostname": "shop.example.com"}],
+        },
+    )
+    listing = client.get("/api/v1/projects", headers=headers).json()
+    assert listing["items"][0]["authorized_hostnames"] == ["shop.example.com"]
