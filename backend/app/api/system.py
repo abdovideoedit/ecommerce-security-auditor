@@ -43,7 +43,7 @@ def capabilities():
         "scanner": scanner_capability(),
         "modules": module_capability(),
         "ai": provider_capability(),
-        "release": "0.4.0",
+        "release": "0.5.0",
         "planned": ["authentication, authorisation, cart, order and payment modules", "reports"],
         "allow_private_targets": settings.allow_private_targets,
         "worker": "in-process" if settings.worker_enabled else "disabled",
