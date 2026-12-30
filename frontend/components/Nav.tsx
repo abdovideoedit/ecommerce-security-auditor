@@ -10,21 +10,22 @@ export function Nav({
   t: (key: string) => string;
   authenticated: boolean;
 }) {
+  const base = `/${locale}`;
   return (
     <header className="border-b border-line bg-surface/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
-        <Link href="/" className="text-sm font-semibold text-white">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+        <Link href={base} className="text-sm font-semibold text-white">
           {t("app.name")}
         </Link>
         {authenticated && (
           <nav className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
-            <Link href="/" className="hover:text-white">
+            <Link href={base} className="hover:text-white">
               {t("nav.dashboard")}
             </Link>
-            <Link href="/projects" className="hover:text-white">
+            <Link href={`${base}/projects`} className="hover:text-white">
               {t("nav.projects")}
             </Link>
-            <Link href="/audit" className="hover:text-white">
+            <Link href={`${base}/audit`} className="hover:text-white">
               {t("nav.audit")}
             </Link>
           </nav>

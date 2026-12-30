@@ -9,10 +9,10 @@ import { ScopeCheck } from "@/components/ScopeCheck";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProjectDetail({ params }: { params: { id: string } }) {
-  if (!cookies().get("esa_token")?.value) redirect("/login");
-  const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
-  const t = getDictionary(locale === "en" ? "en" : "ar");
+export default async function ProjectDetail({ params }: { params: { id: string; locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : "ar";
+  if (!cookies().get("esa_token")?.value) redirect(`/${locale}/login`);
+  const t = getDictionary(locale);
   const messages = getMessages(locale === "en" ? "en" : "ar");
   const project = await apiFetch<Project>(`/api/v1/projects/${params.id}`);
 
@@ -20,7 +20,7 @@ export default async function ProjectDetail({ params }: { params: { id: string }
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link className="text-xs text-slate-400 underline" href="/projects">
+          <Link className="text-xs text-slate-400 underline" href={`/${locale}/projects`}>
             {t("nav.projects")}
           </Link>
           <h1 className="text-xl font-semibold">{project.name}</h1>
@@ -36,6 +36,7 @@ export default async function ProjectDetail({ params }: { params: { id: string }
             {project.authorizations.length === 0 ? (
               <p className="text-sm text-amber-300">{t("project.noauth")}</p>
             ) : (
+              <div className="overflow-x-auto">
               <table>
                 <thead>
                   <tr>
@@ -58,6 +59,7 @@ export default async function ProjectDetail({ params }: { params: { id: string }
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </section>
 

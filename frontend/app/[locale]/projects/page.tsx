@@ -7,10 +7,10 @@ import { NewProjectForm } from "@/components/NewProjectForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProjectsPage() {
-  if (!cookies().get("esa_token")?.value) redirect("/login");
-  const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
-  const t = getDictionary(locale === "en" ? "en" : "ar");
+export default async function ProjectsPage({ params }: { params: { locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : "ar";
+  if (!cookies().get("esa_token")?.value) redirect(`/${locale}/login`);
+  const t = getDictionary(locale);
   const messages = getMessages(locale === "en" ? "en" : "ar");
   const projects = await apiFetch<Page<Project>>("/api/v1/projects?limit=100");
 
@@ -35,7 +35,7 @@ export default async function ProjectsPage() {
                   <td>{project.name}</td>
                   <td className="text-slate-300">{project.authorized_hostnames.join(", ") || t("common.none")}</td>
                   <td className="text-end">
-                    <Link className="text-accent underline" href={`/projects/${project.id}`}>
+                    <Link className="text-accent underline" href={`/${locale}/projects/${project.id}`}>
                       {t("projects.open")}
                     </Link>
                   </td>

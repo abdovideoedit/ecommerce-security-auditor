@@ -7,12 +7,12 @@ import { Badge } from "@/components/Badge";
 
 export const dynamic = "force-dynamic";
 
-export default async function Dashboard() {
+export default async function Dashboard({ params }: { params: { locale: string } }) {
   if (!cookies().get("esa_token")?.value) {
-    redirect("/login");
+    redirect(`/${isLocale(params.locale) ? params.locale : "ar"}/login`);
   }
-  const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
-  const t = getDictionary(locale === "en" ? "en" : "ar");
+  const locale = isLocale(params.locale) ? params.locale : "ar";
+  const t = getDictionary(locale);
 
   const [projects, audit] = await Promise.all([
     apiFetch<Page<Project>>("/api/v1/projects?limit=100"),
@@ -44,14 +44,14 @@ export default async function Dashboard() {
       <section className="card">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold">{t("nav.projects")}</h2>
-          <Link className="btn" href="/projects">
+          <Link className="btn" href={`/${locale}/projects`}>
             {t("projects.new")}
           </Link>
         </div>
         {projects.items.length === 0 ? (
           <p className="text-sm text-slate-400">{t("dashboard.empty")}</p>
         ) : (
-          <table>
+          <div className="overflow-x-auto"><table>
             <thead>
               <tr>
                 <th>{t("projects.name")}</th>
@@ -65,20 +65,20 @@ export default async function Dashboard() {
                   <td>{project.name}</td>
                   <td className="text-slate-300">{project.authorized_hostnames.join(", ") || t("common.none")}</td>
                   <td className="text-end">
-                    <Link className="text-accent underline" href={`/projects/${project.id}`}>
+                    <Link className="text-accent underline" href={`/${locale}/projects/${project.id}`}>
                       {t("projects.open")}
                     </Link>
                   </td>
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </section>
 
       <section className="card">
         <h2 className="mb-3 text-sm font-semibold">{t("dashboard.recent")}</h2>
-        <table>
+        <div className="overflow-x-auto"><table>
           <tbody>
             {audit.items.map((entry) => (
               <tr key={entry.id}>
@@ -91,7 +91,7 @@ export default async function Dashboard() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
     </div>
   );

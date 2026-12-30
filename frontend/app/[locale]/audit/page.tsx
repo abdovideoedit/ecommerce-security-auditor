@@ -6,10 +6,10 @@ import { Badge } from "@/components/Badge";
 
 export const dynamic = "force-dynamic";
 
-export default async function AuditPage() {
-  if (!cookies().get("esa_token")?.value) redirect("/login");
-  const locale = isLocale(cookies().get("esa_locale")?.value) ? cookies().get("esa_locale")!.value : "ar";
-  const t = getDictionary(locale === "en" ? "en" : "ar");
+export default async function AuditPage({ params }: { params: { locale: string } }) {
+  const locale = isLocale(params.locale) ? params.locale : "ar";
+  if (!cookies().get("esa_token")?.value) redirect(`/${locale}/login`);
+  const t = getDictionary(locale);
   const entries = await apiFetch<Page<AuditEntry>>("/api/v1/audit?limit=100");
 
   return (
