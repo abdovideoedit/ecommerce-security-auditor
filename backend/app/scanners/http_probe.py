@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 
@@ -245,7 +245,10 @@ def guarded_fetch(url: str, guard, *, max_hops: int = 5) -> HttpSnapshot:
             if not location:
                 raise ProbeError("redirect without a location header")
             history.append(target.url)
-            next_target = guard.validate_redirect(guard.validate(current), location)
+            # a Location may be relative; resolve it before the scope check so the guard
+            # sees a full URL and cannot be fooled by a relative hop
+            absolute = urljoin(target.url, location)
+            next_target = guard.validate_redirect(guard.validate(current), absolute)
             current = next_target.url
             continue
         body = response.text[:MAX_BODY_BYTES]
