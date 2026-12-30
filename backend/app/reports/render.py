@@ -171,10 +171,16 @@ def render_pdf(report: dict) -> bytes:
     pdf.add_page()
 
     def line(text: str, size: int = 11, style: str = "", gap: float = 5) -> None:
+        # Direction is decided per line: a line with no Arabic letters is shaped and
+        # aligned left to right even in an Arabic report, otherwise its punctuation
+        # lands at the wrong end (a trailing full stop appears at the start).
+        latin = not any("\u0600" <= ch <= "\u06ff" for ch in text)
+        pdf.set_text_shaping(True, direction="ltr" if latin else ("rtl" if rtl else "ltr"))
         pdf.set_font("amiri", style=style, size=size)
         pdf.set_x(pdf.l_margin)
         height = max(gap, size * 0.45)
-        pdf.multi_cell(0, height, pdf_safe(text, rtl), align="R" if rtl else "L", new_x="LMARGIN", new_y="NEXT")
+        pdf.multi_cell(0, height, pdf_safe(text, latin), align="L" if latin or not rtl else "R", new_x="LMARGIN", new_y="NEXT")
+        pdf.set_text_shaping(True, direction="rtl" if rtl else "ltr")
 
     def line_ltr(text: str, size: int = 9) -> None:
         """A line that is mostly digits and latin: shape it left to right."""
@@ -192,8 +198,8 @@ def render_pdf(report: dict) -> bytes:
         pdf.line(10, y, 200, y)
         pdf.ln(2)
 
-    pdf.set_y(18)
-    line(t["title"], size=18)
+    pdf.set_y(20)
+    line(t["title"], size=16, gap=9)
     line(report["project"]["name"], size=11)
     line_ltr(f"{report['meta']['generated_at'][:19]}  v{report['meta']['version']}", size=9)
     heading(t["scope"])

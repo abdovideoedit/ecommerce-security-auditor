@@ -53,7 +53,7 @@
   "common.cancel": "Cancel",
   "common.severity": "Severity",
   "common.none": "None",
-  "footer.release": "Release 0.3: authorization, scope control, scanner adapter, AI analysis. E-commerce test modules and reports are not built yet.",
+  "footer.release": "Release 0.5: authorization, scope control, scanner adapter, AI analysis, the built-in passive module set, and PDF/HTML/JSON reports with scan-to-scan comparison. The e-commerce modules that create accounts, carts or orders are not built yet.",
   "analysis.title": "AI analysis",
   "analysis.run": "Analyse findings",
   "analysis.none": "No analysis yet. Run one to explain the findings, or wait for a scan to produce findings first.",
