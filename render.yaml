@@ -29,7 +29,7 @@ services:
     startCommand: npm run start
     envVars:
       - key: API_BASE_URL
-        value: https://esa-backend.onrender.com
+        value: https://esa-backend-plb9.onrender.com
 
 databases:
   - name: esa-db
