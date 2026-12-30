@@ -8,6 +8,7 @@ import { AuthorizationForm } from "@/components/AuthorizationForm";
 import { ScopeCheck } from "@/components/ScopeCheck";
 import { AnalysisPanel } from "@/components/AnalysisPanel";
 import { ScanPanel } from "@/components/ScanPanel";
+import { ReportsPanel } from "@/components/ReportsPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -72,6 +73,8 @@ export default async function ProjectDetail({ params }: { params: { id: string; 
           <ScanPanel projectId={project.id} messages={messages} />
 
           <AnalysisPanel projectId={project.id} locale={locale} messages={messages} />
+
+          <ReportsPanel projectId={project.id} locale={locale} messages={messages} />
         </div>
 
         <section className="card">

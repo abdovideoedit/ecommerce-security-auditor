@@ -4,10 +4,13 @@ An authorised-assessment platform for e-commerce sites and order systems. Regist
 target, record the authorization that covers it, and every check the platform will ever
 make is gated on that record.
 
-**Release 0.3.** Foundation (projects, authorization, scope control, audit), the ZAP
-scanner adapter with normalisation and dedupe, and an AI analysis layer that degrades to a
-deterministic template rather than inventing anything. E-commerce test modules and the
-report engine are later releases and are not present yet.
+**Release 0.5.** Foundation (projects, authorization, scope control, audit), the ZAP
+scanner adapter with normalisation and dedupe, an AI analysis layer that degrades to a
+deterministic template rather than inventing anything, the passive built-in `http-probe`
+module set, and a report engine that writes PDF, HTML and JSON reports with scan-to-scan
+comparison. The write-side e-commerce modules (account, cart and order testing) are not
+present: they are listed as not implemented in `/api/v1/capabilities` until the operator
+decides whether the platform may create accounts, carts and orders on a customer's store.
 
 ## What is real in this release
 

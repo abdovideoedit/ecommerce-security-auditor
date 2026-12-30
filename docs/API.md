@@ -50,6 +50,14 @@ Every failure returns the same envelope:
 | POST | `/projects/{id}/analysis` | owner, admin, analyst | analyse stored findings (model or template) |
 | GET | `/projects/{id}/analysis` | any | latest analysis run with per-finding items |
 | GET | `/projects/{id}/analysis/{run_id}` | any | one analysis run |
+| POST | `/projects/{id}/reports` | owner, admin, analyst | build a report (`format`: `pdf`, `html`, `json`; `language`: `ar`, `en`) |
+| GET | `/projects/{id}/reports` | any | the last 50 reports for the project |
+| GET | `/projects/{id}/reports/{report_id}/download` | any | the stored report file |
+
+Reports are rendered from stored rows only, never re-scanned. Each report row keeps the
+file path and the SHA-256 of the bytes served, so a downloaded file can be checked against
+the record. Generation and download both write audit entries. A render failure returns
+`report_generation_failure` and stores nothing.
 | GET | `/projects/{id}/findings` | any | findings, filter by severity and confidence |
 | POST | `/projects/{id}/scans` | owner, admin, analyst | queue an assessment: `scanner` is `http-probe` (built in, default) or `owasp-zap` |
 | GET | `/projects/{id}/scans` | any | scan history |

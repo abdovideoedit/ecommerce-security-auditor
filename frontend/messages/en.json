@@ -67,5 +67,15 @@
   "scan.run": "Run assessment",
   "scan.status": "Status",
   "scan.needAuth": "This project has no active authorization for that host.",
-  "scan.failed": "The assessment could not be started."
+  "scan.failed": "The assessment could not be started.",
+  "reports.title": "Reports",
+  "reports.hint": "Generate a PDF, HTML or JSON report from the project's stored data. The report records the authorised scope, the scan, findings and evidence, and is stored with a SHA-256 digest.",
+  "reports.generate": "Generate",
+  "reports.working": "Generating…",
+  "reports.none": "No reports yet.",
+  "reports.format": "Format",
+  "reports.created": "Created",
+  "reports.checksum": "SHA-256",
+  "reports.download": "Download",
+  "reports.failed": "The report could not be generated."
 }

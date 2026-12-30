@@ -33,6 +33,13 @@ reports, that report inherits the share-alike obligation and this file must say 
 | Next.js, React, React DOM | MIT |
 | Tailwind CSS, PostCSS, Autoprefixer | MIT |
 | PostgreSQL | PostgreSQL Licence |
+| fpdf2 | LGPL-3.0 (used unmodified as a library) |
+| uharfbuzz | MIT |
+| Amiri font (bundled at `backend/app/reports/assets/Amiri-Regular.ttf`) | SIL Open Font License 1.1 |
+
+Amiri is bundled only to shape and embed Arabic text in PDF reports. It is not modified.
+The OFL permits redistribution inside this application; the font keeps its own licence and
+its reserved name. Full licence text: https://scripts.sil.org/OFL.
 
 ## Nothing else
 

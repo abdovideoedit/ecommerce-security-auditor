@@ -67,5 +67,15 @@
   "scan.run": "تشغيل الفحص",
   "scan.status": "الحالة",
   "scan.needAuth": "لا يوجد تصريح ساري لهذا النطاق في هذا المشروع.",
-  "scan.failed": "تعذّر بدء الفحص."
+  "scan.failed": "تعذّر بدء الفحص.",
+  "reports.title": "التقارير",
+  "reports.hint": "أنشئ تقريرًا بصيغة PDF أو HTML أو JSON من بيانات المشروع المخزّنة. التقرير يوثّق النطاق المصرّح به والفحص والنتائج والأدلة، ويُخزَّن ببصمة SHA-256.",
+  "reports.generate": "إنشاء",
+  "reports.working": "جارٍ الإنشاء…",
+  "reports.none": "لا توجد تقارير بعد.",
+  "reports.format": "الصيغة",
+  "reports.created": "تاريخ الإنشاء",
+  "reports.checksum": "بصمة SHA-256",
+  "reports.download": "تنزيل",
+  "reports.failed": "تعذّر إنشاء التقرير."
 }
