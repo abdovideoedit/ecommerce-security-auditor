@@ -79,7 +79,7 @@ export function AnalysisPanel({
         </button>
       </div>
       {error && <p className="text-sm text-red-400">{error}</p>}
-      {!run && state !== "loading" && <p className="text-sm text-slate-400">{t("analysis.none")}</p>}
+      {!run && !error && state !== "loading" && <p className="text-sm text-slate-400">{t("analysis.none")}</p>}
       {run && (
         <div className="space-y-3">
           <p className="text-xs text-slate-400">
