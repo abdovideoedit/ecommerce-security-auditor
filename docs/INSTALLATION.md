@@ -66,3 +66,16 @@ pip install -r requirements-dev.txt
 pytest                       # unit + API tests
 python3 scripts/smoke_test.py  # live server over a real socket
 ```
+
+## Troubleshooting: npm install hangs
+
+If `npm install` stalls with no output for minutes on a machine where the home directory
+or the project sits on a network mount, the cost is the npm cache, not the registry. Point
+the cache at local disk:
+
+```bash
+npm install --cache /tmp/npmcache
+```
+
+On the build machine used for Release 0.1 this took the install from "never finishes" to
+10 seconds, and `next build` then completed in 22 seconds with all 11 routes generated.
