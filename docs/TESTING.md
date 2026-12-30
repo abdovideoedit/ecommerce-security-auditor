@@ -1,0 +1,46 @@
+# Testing
+
+## What runs
+
+```bash
+cd backend && pytest -q            # 55 tests
+cd backend && python3 scripts/smoke_test.py   # 7 live checks over a socket
+```
+
+The pytest suite runs against an in-memory SQLite database and a fake DNS resolver, so
+no test touches the network.
+
+## Coverage by file
+
+| File | What it proves |
+| --- | --- |
+| `test_auth.py` | register, login, duplicate email, weak password, rate limit, tampered token |
+| `test_projects.py` | create/list, tenant isolation, duplicate name, validation, role enforcement |
+| `test_authorizations.py` (in `test_scope_api.py`) | expiry in the past, wildcard rejection, duplicate hostname |
+| `test_scope_guard.py` | scheme, userinfo, allowlist, subdomain opt-in, lookalike suffix, private/loopback/link-local/metadata addresses, decimal-IP SSRF, DNS failure, port pinning, redirect out of scope, hop limit |
+| `test_scope_api.py` | refused without authorization, allowed with one, unlisted host, expired, revoked, private address, evidence upload |
+| `test_audit.py` | actions recorded, refusals recorded, audit is tenant scoped |
+| `test_errors.py` | database failure envelope, 404, capabilities honesty, security headers |
+
+## Error cases from the spec, mapped
+
+| Spec case | Test |
+| --- | --- |
+| Unauthorized Target | `test_scope_check_without_authorization_is_refused` |
+| Expired Authorization | `test_expired_authorization_blocks_scope` |
+| Invalid Scope | `test_unlisted_hostname_is_invalid_scope` |
+| Redirect Outside Scope | `test_redirect_outside_scope_is_refused` |
+| Duplicate Findings | not applicable in 0.1 (no findings yet); duplicate hostname and duplicate project are covered |
+| Invalid API Input | `test_invalid_project_payload`, `test_wildcard_domain_rejected` |
+| Database Failure | `test_database_failure_returns_structured_error` |
+| Scanner Failure | not applicable in 0.1; `/capabilities` honesty is covered |
+| Report Generation Failure | not applicable in 0.1 |
+
+## Not tested yet
+
+- Postgres-specific behaviour (JSON columns, `FOR UPDATE SKIP LOCKED`): the suite runs on
+  SQLite. The migration and the models are dialect-neutral but that is not the same as
+  tested on Postgres.
+- Browser-level frontend tests. The Next.js production build is the first gate and it is
+  not verified yet (see the release notes).
+- Load and concurrency.

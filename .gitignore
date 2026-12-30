@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite3
+node_modules/
+.next/
+out/
+data/
+.venv/
+coverage.xml
+.pytest_cache/

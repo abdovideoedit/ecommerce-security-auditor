@@ -1,0 +1,66 @@
+# Full stack for local development.
+# The zap profile is the isolated lab only: it is never exposed publicly and is
+# reachable by the backend only on the internal network.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: esa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-esa-local-dev}
+      POSTGRES_DB: esa
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U esa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    environment:
+      ESA_ENVIRONMENT: ${ESA_ENVIRONMENT:-development}
+      ESA_SECRET_KEY: ${ESA_SECRET_KEY:?set ESA_SECRET_KEY in .env}
+      ESA_DATABASE_URL: postgresql+psycopg://esa:${POSTGRES_PASSWORD:-esa-local-dev}@db:5432/esa
+      ESA_DATA_DIR: /app/data
+      ESA_CORS_ORIGINS: '["http://localhost:3000"]'
+      ESA_ALLOW_PRIVATE_TARGETS: ${ESA_ALLOW_PRIVATE_TARGETS:-false}
+      ESA_ZAP_API_URL: ${ESA_ZAP_API_URL:-}
+      ESA_ZAP_API_KEY: ${ESA_ZAP_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - esa-data:/app/data
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+  # Isolated practice lab. Not reachable from the internet; only the backend's
+  # network can see it. Start with: docker compose --profile lab up
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    profiles: ["lab"]
+    ports:
+      - "127.0.0.1:3001:3000"
+
+  zap:
+    image: ghcr.io/zaproxy/zap-stable:latest
+    profiles: ["lab"]
+    command: ["zap.sh", "-daemon", "-host", "0.0.0.0", "-port", "8080", "-config", "api.addrs.addr.name=.*", "-config", "api.addrs.addr.regex=true", "-config", "api.key=${ESA_ZAP_API_KEY:-change-me}"]
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  db-data:
+  esa-data:

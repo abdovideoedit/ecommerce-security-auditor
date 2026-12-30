@@ -1,0 +1,38 @@
+# Render blueprint. Free tier: no Redis, no Celery, no ZAP.
+services:
+  - type: web
+    name: esa-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ESA_ENVIRONMENT
+        value: production
+      - key: ESA_SECRET_KEY
+        generateValue: true
+      - key: ESA_DATABASE_URL
+        fromDatabase:
+          name: esa-db
+          property: connectionString
+      - key: ESA_ALLOW_PRIVATE_TARGETS
+        value: "false"
+
+  - type: web
+    name: esa-frontend
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: API_BASE_URL
+        value: https://esa-backend.onrender.com
+
+databases:
+  - name: esa-db
+    plan: free
+    databaseName: esa
+    user: esa
