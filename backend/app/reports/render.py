@@ -207,11 +207,22 @@ def render_pdf(report: dict) -> bytes:
         line(f"{authorization['status']} · {', '.join(authorization['hostnames'])} · {authorization['expires_at'][:10]}")
     if not report["authorizations"]:
         line(t["none"])
+    def pair(label: str, body: str, size: int = 9) -> None:
+        """A label and its value on separate lines.
+
+        fpdf2 shapes a line as one run and does not run the bidi algorithm, so a line
+        that mixes an Arabic label with an English value puts the value's punctuation
+        at the wrong end. Keeping the label and the value on their own lines avoids it.
+        """
+        line(label, size=size)
+        if body:
+            line(body, size=size)
+
     scan = report["scan"] or {}
     heading(t["scan"])
-    line(f"{t['scanner']}: {scan.get('scanner', '')} {scan.get('scanner_version') or ''}")
-    line(f"{t['target']}: {scan.get('target', '')}")
-    line(f"{t['status']}: {scan.get('status', '')}")
+    pair(t["scanner"], f"{scan.get('scanner', '')} {scan.get('scanner_version') or ''}".strip())
+    pair(t["target"], scan.get("target", ""))
+    pair(t["status"], scan.get("status", ""))
     heading(t["summary"])
     line(f"{t['findings']}: {report['summary']['findings']}")
     for severity, count in sorted(report["summary"]["by_severity"].items()):
@@ -224,9 +235,9 @@ def render_pdf(report: dict) -> bytes:
         line(f"[{finding['severity']}] {finding['title']}", size=11)
         line(f"{finding['asset']} · {finding['owasp_category']} · {finding['confidence']}/100", size=8)
         if finding["remediation"]:
-            line(f"{t['remediation']}: {finding['remediation']}", size=9)
+            pair(t["remediation"], finding["remediation"], size=9)
         if finding["evidence"]:
-            line(f"{t['evidence']}: {finding['evidence'][:400]}", size=8)
+            pair(t["evidence"], finding["evidence"][:400], size=8)
         pdf.ln(2)
     heading(t["comparison"])
     comparison = report["comparison"]

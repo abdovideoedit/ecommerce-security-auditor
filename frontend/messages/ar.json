@@ -74,8 +74,8 @@
   "reports.working": "جارٍ الإنشاء…",
   "reports.none": "لا توجد تقارير بعد.",
   "reports.format": "الصيغة",
-  "reports.created": "تاريخ الإنشاء",
-  "reports.checksum": "بصمة SHA-256",
+  "reports.created": "الإنشاء",
+  "reports.checksum": "البصمة",
   "reports.download": "تنزيل",
   "reports.failed": "تعذّر إنشاء التقرير."
 }

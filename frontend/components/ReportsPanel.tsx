@@ -93,8 +93,15 @@ export function ReportsPanel({
               {reports.map((report) => (
                 <tr key={report.id}>
                   <td className="uppercase text-slate-300">{report.format}</td>
-                  <td className="text-xs text-slate-400">{new Date(report.created_at).toLocaleString()}</td>
-                  <td className="font-mono text-[10px] text-slate-500">{report.sha256.slice(0, 12)}…</td>
+                  <td className="whitespace-nowrap text-xs text-slate-400">
+                    {new Date(report.created_at).toLocaleString(locale === "en" ? "en-GB" : "ar-EG", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </td>
+                  <td className="whitespace-nowrap font-mono text-[10px] text-slate-500">{report.sha256.slice(0, 8)}…</td>
                   <td>
                     <a
                       className="text-xs text-sky-300 underline"

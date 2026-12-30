@@ -75,7 +75,7 @@
   "reports.none": "No reports yet.",
   "reports.format": "Format",
   "reports.created": "Created",
-  "reports.checksum": "SHA-256",
+  "reports.checksum": "Hash",
   "reports.download": "Download",
   "reports.failed": "The report could not be generated."
 }
