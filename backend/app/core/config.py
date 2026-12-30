@@ -23,6 +23,22 @@ class Settings(BaseSettings):
     # Scanner backend (OWASP ZAP). Empty means "not configured".
     zap_api_url: str = ""
     zap_api_key: str = ""
+    worker_enabled: bool = True
+    worker_poll_seconds: float = 5.0
+
+    @property
+    def sqlalchemy_url(self) -> str:
+        """Normalise the URL a host injects.
+
+        Render and Heroku hand out postgres:// or postgresql:// with no driver, which
+        SQLAlchemy reads as psycopg2. We ship psycopg 3, so the scheme is rewritten.
+        """
+        url = self.database_url.strip()
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://"):]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://"):]
+        return url
 
     @property
     def is_production(self) -> bool:

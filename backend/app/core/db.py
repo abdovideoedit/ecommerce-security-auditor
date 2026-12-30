@@ -25,7 +25,7 @@ def _build_engine(url: str):
 
 
 settings = get_settings()
-engine = _build_engine(settings.database_url)
+engine = _build_engine(settings.sqlalchemy_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False, class_=Session)
 
 if engine.url.get_backend_name() == "sqlite":
