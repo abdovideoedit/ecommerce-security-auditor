@@ -62,7 +62,8 @@ export function AnalysisPanel({
     const data = await response.json().catch(() => null);
     if (!response.ok) {
       setState("error");
-      setError(data?.error?.message ?? "failed");
+      const code = data?.error?.code;
+      setError(code === "conflict" ? t("analysis.none") : data?.error?.message ?? t("analysis.none"));
       return;
     }
     setRun(data);
