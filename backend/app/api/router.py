@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api import audit, auth, authorizations, projects, scans, scope, system
+from app.api import analysis, audit, auth, authorizations, projects, scans, scope, system
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(system.router)
@@ -9,4 +9,5 @@ api_router.include_router(projects.router)
 api_router.include_router(authorizations.router)
 api_router.include_router(scope.router)
 api_router.include_router(scans.router)
+api_router.include_router(analysis.router)
 api_router.include_router(audit.router)

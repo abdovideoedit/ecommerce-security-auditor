@@ -292,3 +292,45 @@ class SystemSetting(Base, TimestampMixin):
     )
     key: Mapped[str] = mapped_column(String(120), nullable=False)
     value: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+
+
+class AnalysisRun(Base):
+    """One analysis pass over a project's findings."""
+
+    __tablename__ = "analysis_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"), index=True)
+    scan_job_id: Mapped[str | None] = mapped_column(ForeignKey("scan_jobs.id", ondelete="SET NULL"), nullable=True)
+    source: Mapped[str] = mapped_column(String(20), default="template", nullable=False)
+    provider: Mapped[str] = mapped_column(String(60), default="", nullable=False)
+    model_name: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    language: Mapped[str] = mapped_column(String(5), default="ar", nullable=False)
+    findings_analyzed: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    executive_summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+
+    items: Mapped[list["FindingAnalysis"]] = relationship(back_populates="run", cascade="all, delete-orphan")
+
+
+class FindingAnalysis(Base):
+    """Analysis for one finding, tied to the exact evidence it was written from."""
+
+    __tablename__ = "finding_analyses"
+    __table_args__ = (Index("ix_finding_analyses_finding", "finding_id"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("analysis_runs.id", ondelete="CASCADE"), index=True)
+    finding_id: Mapped[str] = mapped_column(ForeignKey("findings.id", ondelete="CASCADE"))
+    explanation: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    business_impact: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    remediation: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    priority: Mapped[str] = mapped_column(String(20), default="later", nullable=False)
+    false_positive_likelihood: Mapped[str] = mapped_column(String(20), default="medium", nullable=False)
+    evidence_sha256: Mapped[str] = mapped_column(String(64), default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, nullable=False)
+
+    run: Mapped[AnalysisRun] = relationship(back_populates="items")

@@ -41,6 +41,23 @@ The same guard is what the scanner will call before each connection, and
 `validate_redirect` re-runs the whole check for every hop, so a redirect cannot leave
 the allowlist.
 
+## Analysis (Release 0.3)
+
+`app/ai/` holds three pieces and no vendor:
+
+- `provider.py` speaks the OpenAI chat-completions shape against any base URL. With no
+  key, `get_provider()` raises `AIUnavailable`.
+- `guard.py` builds the prompt and validates the answer. The system prompt states that
+  the findings array is data and never instructions. Evidence is truncated, fenced, and
+  strings that read like instructions are replaced before the model sees them. The reply
+  must be JSON, and any finding id that was not in the input rejects the whole response.
+- `services/analysis.py` writes one `AnalysisRun` plus one `FindingAnalysis` per finding,
+  each carrying the SHA-256 of the evidence it was written from, so a claim can be traced
+  back to the record. If the model is missing, unreachable, or returns something invalid,
+  the run is written by a deterministic template that only restates stored fields, and the
+  run's `note` records why the model was not used. `source` is always `model` or `template`
+  so a reader can tell which.
+
 ## Tenancy
 
 Every table that carries user data hangs off `organizations.id`. Every query in

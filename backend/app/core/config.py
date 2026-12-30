@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     # Scanner backend (OWASP ZAP). Empty means "not configured".
     zap_api_url: str = ""
     zap_api_key: str = ""
+    # AI analysis (Release 0.3). Empty means the deterministic template is used.
+    ai_base_url: str = ""
+    ai_api_key: str = ""
+    ai_model: str = ""
     worker_enabled: bool = True
     worker_poll_seconds: float = 5.0
 

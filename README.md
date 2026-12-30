@@ -4,9 +4,10 @@ An authorised-assessment platform for e-commerce sites and order systems. Regist
 target, record the authorization that covers it, and every check the platform will ever
 make is gated on that record.
 
-**Release 0.1 (foundation).** Projects, authorization and scope control, audit trail,
-bilingual dashboard, database and migrations, Docker. The scanner adapter, AI analysis,
-e-commerce test modules and report engine are later releases and are not present yet.
+**Release 0.3.** Foundation (projects, authorization, scope control, audit), the ZAP
+scanner adapter with normalisation and dedupe, and an AI analysis layer that degrades to a
+deterministic template rather than inventing anything. E-commerce test modules and the
+report engine are later releases and are not present yet.
 
 ## What is real in this release
 
@@ -22,7 +23,9 @@ e-commerce test modules and report engine are later releases and are not present
 - 15 tables, Alembic migration (verified upgrade, downgrade and re-upgrade).
 - Next.js dashboard in Arabic and English with real RTL/LTR switching and server-side
   token handling.
-- 55 pytest tests and a 7-check live smoke test, both passing.
+- Analysis layer: evidence-bound, injection-resistant, JSON-validated, with a template
+  fallback when no model is configured.
+- 83 pytest tests and a 7-check live smoke test, both passing.
 
 ## What is not built
 
