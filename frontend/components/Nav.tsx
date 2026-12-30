@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LangSwitch } from "@/components/LangSwitch";
 
 export function Nav({
   locale,
@@ -29,9 +30,7 @@ export function Nav({
           </nav>
         )}
         <div className="ms-auto flex items-center gap-3 text-sm">
-          <a className="btn-ghost" href={`/api/lang?locale=${locale === "ar" ? "en" : "ar"}&next=/`}>
-            {t("lang.switch")}
-          </a>
+          <LangSwitch locale={locale} label={t("lang.switch")} />
           {authenticated && (
             <form action="/api/logout" method="post">
               <button className="btn-ghost" type="submit">
