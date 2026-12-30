@@ -29,13 +29,9 @@ export function Nav({
           </nav>
         )}
         <div className="ms-auto flex items-center gap-3 text-sm">
-          <form action="/api/lang" method="post">
-            <input type="hidden" name="locale" value={locale === "ar" ? "en" : "ar"} />
-            <input type="hidden" name="next" value="/" />
-            <button className="btn-ghost" type="submit">
-              {t("lang.switch")}
-            </button>
-          </form>
+          <a className="btn-ghost" href={`/api/lang?locale=${locale === "ar" ? "en" : "ar"}&next=/`}>
+            {t("lang.switch")}
+          </a>
           {authenticated && (
             <form action="/api/logout" method="post">
               <button className="btn-ghost" type="submit">

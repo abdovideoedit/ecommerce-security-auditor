@@ -53,5 +53,5 @@
   "common.cancel": "Cancel",
   "common.severity": "Severity",
   "common.none": "None",
-  "footer.release": "Release 0.1: foundation, authorization and scope control. Scanner, AI and reports are not built yet."
+  "footer.release": "Release 0.2: authorization, scope control, scanner adapter. AI analysis, e-commerce test modules and reports are not built yet."
 }
