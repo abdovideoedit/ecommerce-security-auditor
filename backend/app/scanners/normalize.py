@@ -70,7 +70,8 @@ def confidence_score(confidence: str) -> int:
 
 
 def owasp_category(alert: RawAlert) -> str:
-    haystack = f"{alert.name} {alert.description} {alert.reference}".lower()
+    # hyphens and underscores would otherwise hide phrases like "Content-Security-Policy"
+    haystack = f"{alert.name} {alert.description} {alert.reference}".lower().replace("-", " ").replace("_", " ")
     for needle, category in OWASP_HINTS:
         if needle in haystack:
             return category

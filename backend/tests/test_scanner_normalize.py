@@ -50,6 +50,12 @@ def test_owasp_mapping_uses_rule_text():
     assert owasp_category(_alert(name="Something new", description="", reference="")) == "Unmapped"
 
 
+def test_hyphenated_rule_names_still_map():
+    assert owasp_category(_alert(name="Missing Content-Security-Policy", description="", reference="")) == (
+        "A05:2021 Security Misconfiguration"
+    )
+
+
 def test_fingerprint_is_stable_and_ignores_query_string():
     a = _alert()
     b = _alert(url="https://shop.example.com/product?id=99")
