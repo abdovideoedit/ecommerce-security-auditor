@@ -45,7 +45,7 @@ so the scope guard permits the lab container's private address.
 ## Render free tier
 
 1. Push the repository to GitHub.
-2. New Blueprint or two web services:
+2. New Blueprint from the repository root `render.yaml`, or two web services:
    - backend: root `backend/`, build `pip install -r requirements.txt`,
      start `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
    - frontend: root `frontend/`, build `npm install && npm run build`,
